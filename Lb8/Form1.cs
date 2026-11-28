@@ -1,40 +1,47 @@
-using System.IO;
+﻿using System.Globalization;
 
 namespace Lb8
 {
     public partial class Form1 : Form
     {
-        Handler manager;
-        Handler accountant;
-        Handler director;
+        // Ланцюжок: менеджер -> бухгалтерія -> директор.
+        private readonly Handler manager;
+
         public Form1()
         {
             InitializeComponent();
-
             manager = new ManagerHandler();
-            accountant = new AccountantHandler();
-            director = new DirectorHandler();
-
-            manager.SetNext(accountant);
-            accountant.SetNext(director);
-        }
-
-        private void Form1_Load(object sender, EventArgs e)
-        {
-
+            manager.SetNext(new AccountantHandler())
+                   .SetNext(new DirectorHandler());
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
+            string title = textBox1.Text.Trim();
+            if (title.Length == 0)
+            {
+                ShowInputError("Введіть назву документа.", textBox1);
+                return;
+            }
+
+            // Раніше Convert.ToDouble аварійно завершував програму на порожній
+            // чи нечисловій сумі. Приймаються і кома, і крапка.
+            string amountText = textBox2.Text.Trim().Replace(',', '.');
+            if (!double.TryParse(amountText, NumberStyles.Float, CultureInfo.InvariantCulture, out double amount) || amount < 0)
+            {
+                ShowInputError("Введіть суму — невід'ємне число.", textBox2);
+                return;
+            }
+
             listBox1.Items.Clear();
+            listBox1.Items.Add($"Document \"{title}\" ({amount} UAH) sent for approval...");
+            manager.Handle(new Document(title, amount), line => listBox1.Items.Add(line));
+        }
 
-            string title = textBox1.Text;
-            double amount = Convert.ToDouble(textBox2.Text);
-
-            Document doc = new Document(title, amount);
-
-            listBox1.Items.Add("Document sent for approval...");
-            manager.Handle(doc, listBox1);
+        private void ShowInputError(string message, TextBox field)
+        {
+            MessageBox.Show(this, message, "Погодження", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            field.Focus();
         }
     }
 }

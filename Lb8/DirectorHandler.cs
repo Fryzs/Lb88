@@ -8,10 +8,10 @@ namespace Lb8
 {
     public class DirectorHandler : Handler
     {
-        public override void Handle(Document doc, ListBox listBox)
+        public override void Handle(Document doc, Action<string> log)
         {
-            listBox.Items.Add("Director: final decision...");
-            listBox.Items.Add("Director approved the document.");
+            log("Director: final decision...");
+            log("Director approved the document.");
         }
     }
 }

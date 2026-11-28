@@ -10,11 +10,13 @@ namespace Lb8
     {
         protected Handler nextHandler;
 
-        public void SetNext(Handler handler)
+        /// <summary>Задає наступну ланку і повертає її, щоб ланцюжок можна було будувати підряд.</summary>
+        public Handler SetNext(Handler handler)
         {
             nextHandler = handler;
+            return handler;
         }
 
-        public abstract void Handle(Document doc, ListBox listBox);
+        public abstract void Handle(Document doc, Action<string> log);
     }
 }

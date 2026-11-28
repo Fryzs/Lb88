@@ -8,18 +8,18 @@ namespace Lb8
 {
     public class AccountantHandler : Handler
     {
-        public override void Handle(Document doc, ListBox listBox)
+        public override void Handle(Document doc, Action<string> log)
         {
-            listBox.Items.Add("Accounting: checking financial details...");
+            log("Accounting: checking financial details...");
 
             if (doc.Amount < 10000)
             {
-                listBox.Items.Add("Accounting approved the document.");
+                log("Accounting approved the document.");
             }
             else
             {
-                listBox.Items.Add("Accounting forwarded document to Director.");
-                nextHandler?.Handle(doc, listBox);
+                log("Accounting forwarded document to Director.");
+                nextHandler?.Handle(doc, log);
             }
         }
     }

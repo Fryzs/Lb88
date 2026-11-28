@@ -85,7 +85,7 @@
             label2.Name = "label2";
             label2.Size = new Size(36, 15);
             label2.TabIndex = 5;
-            label2.Text = "Cума";
+            label2.Text = "Сума";
             // 
             // Form1
             // 
@@ -100,7 +100,6 @@
             Controls.Add(textBox1);
             Name = "Form1";
             Text = "Form1";
-            Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();
         }

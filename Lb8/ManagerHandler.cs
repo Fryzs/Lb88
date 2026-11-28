@@ -8,18 +8,18 @@ namespace Lb8
 {
     public class ManagerHandler : Handler
     {
-        public override void Handle(Document doc, ListBox listBox)
+        public override void Handle(Document doc, Action<string> log)
         {
-            listBox.Items.Add("Manager: reviewing document...");
+            log("Manager: reviewing document...");
 
             if (doc.Amount < 1000)
             {
-                listBox.Items.Add("Manager approved the document.");
+                log("Manager approved the document.");
             }
             else
             {
-                listBox.Items.Add("Manager forwarded document to Accounting.");
-                nextHandler?.Handle(doc, listBox);
+                log("Manager forwarded document to Accounting.");
+                nextHandler?.Handle(doc, log);
             }
         }
     }
