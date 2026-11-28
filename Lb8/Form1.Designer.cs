@@ -99,7 +99,7 @@
             Controls.Add(textBox2);
             Controls.Add(textBox1);
             Name = "Form1";
-            Text = "Form1";
+            Text = "Погодження документів";
             ResumeLayout(false);
             PerformLayout();
         }

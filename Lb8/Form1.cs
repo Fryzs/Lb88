@@ -10,6 +10,7 @@ namespace Lb8
         public Form1()
         {
             InitializeComponent();
+            UiTheme.Theme.Apply(this);
             manager = new ManagerHandler();
             manager.SetNext(new AccountantHandler())
                    .SetNext(new DirectorHandler());
